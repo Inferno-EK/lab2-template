@@ -63,5 +63,19 @@ services:
       postgres:
         condition: service_healthy
 
+  gateway:
+    build: ./services/gateway
+    environment:
+      HTTP_PORT: "8080"
+      FLIGHT_URL: http://flight:8060
+      TICKET_URL: http://ticket:8070
+      BONUS_URL: http://bonus:8050
+    ports:
+      - "8080:8080"
+    depends_on:
+      - flight
+      - ticket
+      - bonus
+
 volumes:
   db-data:
