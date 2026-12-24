@@ -33,5 +33,20 @@ services:
       postgres:
         condition: service_healthy
 
+  ticket:
+    build: ./services/ticket
+    environment:
+      HTTP_PORT: "8070"
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: tickets
+      POSTGRES_USER: program
+      POSTGRES_PASSWORD: test
+    ports:
+      - "8070:8070"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   db-data:
