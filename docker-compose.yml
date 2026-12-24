@@ -1,4 +1,3 @@
-version: "3"
 services:
   postgres:
     image: library/postgres:13
@@ -13,8 +12,26 @@ services:
       - ./postgres/:/docker-entrypoint-initdb.d/
     ports:
       - "5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "flights"]
+      interval: 3s
+      timeout: 2s
+      retries: 15
 
-# TODO добавить сервисы
+  flight:
+    build: ./services/flight
+    environment:
+      HTTP_PORT: "8060"
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: flights
+      POSTGRES_USER: program
+      POSTGRES_PASSWORD: test
+    ports:
+      - "8060:8060"
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   db-data:
