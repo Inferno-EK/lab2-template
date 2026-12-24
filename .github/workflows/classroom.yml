@@ -47,14 +47,12 @@ jobs:
         run: ctest --test-dir build --output-on-failure --no-tests=error
 
   build:
-    name: Autograding
+    name: Docker build and API tests
     needs: unit-tests
     if: github.event_name == 'pull_request' || github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      actions: read
-      checks: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -82,9 +80,6 @@ jobs:
           environment: v1/postman/environment.json
           delayRequest: 100
           reporters: '[ "cli" ]'
-
-      - uses: education/autograding@v1
-        id: autograder
 
       - name: Stop containers
         if: always()
